@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [9.18.0](https://github.com/lumen-oss/luarocks-tag-release/compare/v9.17.0...v9.18.0) (2026-12-05)
+
+
+### Features
+
+* update lux to 0.55.4 ([#1109](https://github.com/lumen-oss/luarocks-tag-release/issues/1109)) ([97de23e](https://github.com/lumen-oss/luarocks-tag-release/commit/97de23e43cfb111c2d46c225cda850bce7e648eb))
+
 ## [9.17.0](https://github.com/lumen-oss/luarocks-tag-release/compare/v9.16.0...v9.17.0) (2026-11-25)
 
 
