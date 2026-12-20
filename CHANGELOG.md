@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [9.21.1](https://github.com/lumen-oss/luarocks-tag-release/compare/v9.21.0...v9.21.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* supply --no-prompt without =true to newer lux versions ([50c5556](https://github.com/lumen-oss/luarocks-tag-release/commit/50c5556e9e678a4a6299eb0f586e11edb6422128))
+
 ## [9.21.0](https://github.com/lumen-oss/luarocks-tag-release/compare/v9.20.0...v9.21.0) (2026-12-14)
 
 
