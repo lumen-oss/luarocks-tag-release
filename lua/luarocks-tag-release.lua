@@ -115,11 +115,10 @@ local function on_upload_error(args)
   end
 end
 
----@param args Args
+---@param help string
 ---@return string
-local function effective_sign_protocol(args)
+local function effective_sign_protocol(help)
   local protocol = Lux.sign_protocol_from_env()
-  local help = OS.execute('lx upload --help', error, args.is_debug)
   if not help:find('--sign-protocol', 1, true) then
     if protocol ~= 'none' then
       print('::warning::GPG signing is not supported by this Lux build; uploading unsigned.')
@@ -132,7 +131,15 @@ end
 ---@param args Args
 ---@param extra_lux_args string
 local function upload(args, extra_lux_args)
-  local cmd = Lux.api_key_env() .. Lux.upload(effective_sign_protocol(args), extra_lux_args)
+  local help = OS.execute('lx upload --help', error, args.is_debug)
+  local no_prompt_flag = Lux.no_prompt_flag(help)
+  local upload_extra_lux_args = no_prompt_flag
+  if extra_lux_args ~= '' then
+    upload_extra_lux_args = extra_lux_args .. ' ' .. no_prompt_flag
+  end
+  local api_key_env = Lux.api_key_env()
+  local protocol = effective_sign_protocol(help)
+  local cmd = api_key_env .. Lux.upload(protocol, upload_extra_lux_args)
   print('UPLOAD: ' .. cmd)
   print(OS.execute(cmd, on_upload_error(args), args.is_debug))
 end

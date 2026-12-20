@@ -78,15 +78,22 @@ local function sign_protocol_flag(protocol)
   return protocol ~= '' and (' --sign-protocol ' .. protocol) or ''
 end
 
+---@param help string
+---@return string
+function Lux.no_prompt_flag(help)
+  if help:find('%-%-no%-prompt%s*<') then
+    return '--no-prompt true'
+  end
+  return '--no-prompt'
+end
+
 ---@param sign_protocol string|nil
 ---@param extra_lux_args string|nil
 ---@return string
 function Lux.upload(sign_protocol, extra_lux_args)
   local protocol = resolve_sign_protocol(sign_protocol)
-  return 'lx --no-luarc '
-    .. lux_args_prefix(extra_lux_args)
-    .. '--no-prompt true upload'
-    .. sign_protocol_flag(protocol)
+  local prefix = 'lx --no-luarc ' .. lux_args_prefix(extra_lux_args)
+  return prefix .. 'upload' .. sign_protocol_flag(protocol)
 end
 
 ---@param extra_luarocks_args string[] Legacy `extra_luarocks_args` tokens.
