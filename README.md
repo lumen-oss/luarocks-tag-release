@@ -304,7 +304,7 @@ Example:
 ### `lux_version` (optional)
 
 The [lux](https://lux.lumen-labs.org/) version installed and run by this action.
-Defaults to `0.55.8`.
+Defaults to `0.55.12`.
 
 Example:
 
